@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://knk6212-win.github.io/sitemap.xml

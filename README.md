@@ -1,6 +1,11 @@
-# knk6212-win.github.io
+# 자격증 하나로 누리집
 
-자격증 하나로 앱의 개발자 웹사이트입니다.
+https://knk6212-win.github.io
 
-- `index.html`: 앱 소개, 개인정보처리방침 링크, 문의처
-- `app-ads.txt`: Google AdMob 앱 인증용 파일(https://knk6212-win.github.io/app-ads.txt)
+자격증 62종목의 2027년 시험일정, 필기 핵심 요약, CBT 모의고사, 합격률을 보여 주는 누리집이고, 안드로이드 앱 '자격증 하나로'의 개발자 누리집입니다.
+
+- 화면은 프로그램으로 만듭니다. 이 저장소의 HTML을 직접 고치면 다음에 만들 때 사라집니다.
+- `app-ads.txt`: Google AdMob 앱 인증용 파일
+- `sitemap.xml`, `robots.txt`: 검색 엔진 안내
+- 요약, 문제, 그림을 허락 없이 옮겨 싣지 마세요. 링크는 자유롭게 걸어도 됩니다.
+- 문의와 오류 신고: anipage6212@gmail.com
