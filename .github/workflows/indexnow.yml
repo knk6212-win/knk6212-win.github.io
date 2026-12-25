@@ -1,0 +1,32 @@
+name: 바뀐 화면을 검색 사이트에 알리기
+
+# 새로 생기거나 바뀐 화면 주소를 IndexNow로 알린다. 빙과 네이버 등이 함께 받는다(구글은 받지 않는다).
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "*.txt"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 모든 화면을 알린다(누리집을 통째로 새로 만들었을 때만)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: python3 .github/scripts/indexnow.py
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ inputs.all }}
