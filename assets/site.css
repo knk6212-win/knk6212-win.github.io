@@ -357,3 +357,12 @@ fieldset.q{border:0;margin:0;padding:22px 0;border-bottom:1px solid var(--line);
   .sum details::details-content{content-visibility:visible!important;height:auto!important}
   .sum summary:after{display:none}
 }
+/* 다른 언어 화면: 글자가 빠진 제목 글꼴 대신 기기 글꼴을 쓴다 */
+.intl{--intl:system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Devanagari","Nirmala UI","Noto Sans Khmer","Khmer UI","Leelawadee UI","Noto Sans KR","Malgun Gothic",sans-serif;--head:var(--intl);--body:var(--intl);font-family:var(--intl)}
+:lang(ne).intl,:lang(km).intl{line-height:1.9}
+:lang(km) h1,:lang(km) h2,:lang(ne) h1,:lang(ne) h2{line-height:1.6}
+.links a[lang] b,.words [lang]{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Devanagari","Nirmala UI","Noto Sans Khmer","Khmer UI","Leelawadee UI","Noto Sans KR",sans-serif;word-break:normal}
+.jobs{list-style:none;padding:0;columns:2;column-gap:28px;max-width:640px}
+.jobs li{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;margin:0}
+.jobs [lang]{color:var(--ink2)}
+@media (max-width:480px){.jobs{columns:1}}
