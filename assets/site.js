@@ -42,6 +42,17 @@
     return { n: 0, t: l === 0 ? '오늘 마감' : '접수 중', o: 1, l: l };
   }
 
+  /* ---------- 귀로 듣는 모의고사: 공개 시각이 된 영상만 보이기 ---------- */
+  $$('.vids').forEach(function (u) {
+    var any = false;
+    $$('li[data-from]', u).forEach(function (li) { var ok = Date.now() >= Date.parse(li.dataset.from); li.hidden = !ok; any = any || ok; });
+    if (any) return;
+    var s = u.closest('section'); if (!s) return;
+    if (s.querySelector('table')) { u.hidden = true; return; }  /* 안내 화면: 공개하는 날 표는 남긴다 */
+    s.hidden = true;
+    $$('a[href="#' + s.id + '"]').forEach(function (x) { if (s.id) x.parentNode.hidden = true; });
+  });
+
   /* ---------- 자격증 화면의 수험표 ---------- */
   var R = json('rounds');
   if (R) {
